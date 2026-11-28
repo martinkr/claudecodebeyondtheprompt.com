@@ -1,5 +1,5 @@
 ---
-// Organism: sticky top bar with in-page navigation and pre-order CTA.
+// Organism: sticky top bar with in-page navigation and buy CTA.
 import Container from '../atoms/Container.astro';
 import Stack from '../atoms/Stack.astro';
 import Link from '../atoms/Link.astro';
@@ -17,7 +17,7 @@ const { nav, cta } = Astro.props;
       <Link href="#top" variant="brand">Claude Code{" "}<Mark>Beyond</Mark>{" "}the Prompt</Link>
       <Stack as="nav" direction="row" gap="md" label="Main" class="max-md:hidden">
         <List inline>{nav.map((item) => <NavItem href={item.href}>{item.label}</NavItem>)}</List>
-        <ButtonLink href={cta.href} external>Pre-order</ButtonLink>
+        <ButtonLink href={cta.href} external>Buy now</ButtonLink>
       </Stack>
     </Stack>
   </Container>

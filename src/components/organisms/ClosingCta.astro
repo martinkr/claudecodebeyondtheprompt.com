@@ -20,7 +20,7 @@ const { wave, buy, release, publisher, meta } = Astro.props;
   <Container size="md">
     <Stack gap="lg" align="center">
       <Heading level={2} id="cta-title">Stop re-prompting. <Mark>Start engineering.</Mark></Heading>
-      <Text tone="muted" size="lg">Out {release} from <Link href={publisher.href}>{publisher.name}</Link>. Pre-order now and get the book on release day.</Text>
+      <Text tone="muted" size="lg">Out {release} from <Link href={publisher.href}>{publisher.name}</Link> in print and eBook.</Text>
       <CtaGroup links={buy} center />
       <MetaList items={meta} />
     </Stack>

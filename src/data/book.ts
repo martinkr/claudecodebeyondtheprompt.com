@@ -8,12 +8,17 @@ export const book = {
   publisher: 'Packt',
   publisherUrl: 'https://packtpub.com/',
   release: '2026-11',
-  releaseLabel: 'late November 2026',
+  releaseLabel: 'now',
   formats: ['Print', 'eBook'],
   repo: 'https://github.com/PacktPublishing/Claude-Beyond-Prompting',
   buy: [
-    { label: 'Pre-order on Amazon', href: 'https://www.amazon.com/Claude-Beyond-Prompt-reusable-workflows-ebook/dp/B0H7HXWTLJ' },
-    { label: 'Pre-order from Packt', href: 'https://www.packtpub.com/en-us/product/claude-beyond-the-prompt-9781807782290' },
+    { label: 'Buy on Amazon', href: 'https://www.amazon.com/dp/1807782298' },
+    { label: 'Buy from Packt', href: 'https://www.packtpub.com/en-us/product/claude-beyond-the-prompt-9781807782290' },
+  ],
+  // Regional Amazon stores, shown as text links under the buy buttons.
+  stores: [
+    { label: 'Amazon.co.uk', href: 'https://www.amazon.co.uk/dp/1807782298' },
+    { label: 'Amazon.de', href: 'https://www.amazon.de/dp/1807782298' },
   ],
 };
 

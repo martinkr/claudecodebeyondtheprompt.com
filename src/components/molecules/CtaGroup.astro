@@ -1,11 +1,17 @@
 ---
-// Molecule: primary + secondary purchase buttons.
+// Molecule: primary + secondary purchase buttons, plus optional regional store links.
 import Stack from '../atoms/Stack.astro';
 import ButtonLink from '../atoms/ButtonLink.astro';
+import Text from '../atoms/Text.astro';
+import Link from '../atoms/Link.astro';
+import { book } from '../../data/book';
 
 interface Props { links: { label: string; href: string }[]; center?: boolean }
 const { links, center = false } = Astro.props;
 ---
-<Stack direction="row" gap="sm" align={center ? 'center' : 'start'}>
-  {links.map((link, i) => <ButtonLink href={link.href} variant={i === 0 ? 'primary' : 'outline'} external>{link.label}</ButtonLink>)}
+<Stack gap="sm" align={center ? 'center' : 'start'}>
+  <Stack direction="row" gap="sm" align={center ? 'center' : 'start'}>
+    {links.map((link, i) => <ButtonLink href={link.href} variant={i === 0 ? 'primary' : 'outline'} external>{link.label}</ButtonLink>)}
+  </Stack>
+  <Text tone="muted" size="sm">Also on {book.stores.map((s, i) => <>{i > 0 && ' · '}<Link href={s.href}>{s.label}</Link></>)}</Text>
 </Stack>
