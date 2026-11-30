@@ -9,7 +9,7 @@ import Text from '../atoms/Text.astro';
 import Mark from '../atoms/Mark.astro';
 import Picture from '../atoms/Picture.astro';
 import Backdrop from '../atoms/Backdrop.astro';
-import Link from '../atoms/Link.astro';
+import Icon from '../atoms/Icon.astro';
 import MetaList from '../molecules/MetaList.astro';
 import CtaGroup from '../molecules/CtaGroup.astro';
 
@@ -21,9 +21,8 @@ interface Props {
   meta: string[];
   release: string;
   buy: { label: string; href: string }[];
-  repo: string;
 }
-const { cover, wave, subtitle, author, meta, release, buy, repo } = Astro.props;
+const { cover, wave, subtitle, author, meta, release, buy } = Astro.props;
 ---
 <Stack as="section" id="top" class="relative isolate overflow-hidden py-16 sm:py-24 lg:py-28">
   <Backdrop src={wave} eager />
@@ -37,7 +36,18 @@ const { cover, wave, subtitle, author, meta, release, buy, repo } = Astro.props;
           <Text tone="muted">By {author} · A practical field guide to agentic engineering with Claude and Claude Code.</Text>
         </Stack>
         <CtaGroup links={buy} />
-        <Text tone="muted" size="sm">Companion code on <Link href={repo}>GitHub</Link>, free for every reader.</Text>
+        <a href="#resources" class="group flex w-full max-w-xl items-center gap-4 rounded-xl border border-accent/40 bg-accent/10 p-4 transition hover:border-accent hover:bg-accent/15 sm:p-5">
+          <span class="flex shrink-0 -space-x-2 text-accent max-sm:hidden" aria-hidden="true">
+            {(['github', 'markdown', 'issue'] as const).map((icon) => (
+              <span class="grid size-10 place-items-center rounded-full border border-line bg-terminal"><Icon name={icon} size="sm" /></span>
+            ))}
+          </span>
+          <span class="flex min-w-0 grow flex-col">
+            <span class="font-display text-lg font-extrabold leading-tight text-snow sm:text-xl">Got the book? <span class="text-accent">Start here.</span></span>
+            <span class="text-sm text-muted">Companion code, Markdown guide and rcooni</span>
+          </span>
+          <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-lg font-bold text-ink transition group-hover:translate-y-0.5 group-hover:bg-accent-strong">↓</span>
+        </a>
       </Stack>
       <Stack align="center">
         <Picture src={cover} alt={`Cover of Claude Code Beyond the Prompt by ${author}`} eager />

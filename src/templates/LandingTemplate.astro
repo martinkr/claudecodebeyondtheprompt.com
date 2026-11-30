@@ -3,6 +3,7 @@
 import '../styles/global.css';
 import SiteHeader from '../components/organisms/SiteHeader.astro';
 import SiteFooter from '../components/organisms/SiteFooter.astro';
+import ScrollTop from '../components/atoms/ScrollTop.astro';
 import { book, nav } from '../data/book';
 
 interface Props { title: string; description: string; markdownGuide: string }
@@ -23,8 +24,9 @@ const { title, description, markdownGuide } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <SiteHeader nav={nav} cta={book.buy[0]} />
+    <SiteHeader nav={nav} cta={book.buy[0]} repo={book.repo} />
     <main><slot /></main>
-    <SiteFooter author={book.author} publisher={book.publisher} publisherUrl={book.publisherUrl} markdownGuide={markdownGuide} repo={book.repo} />
+    <SiteFooter author={book.author} publisher={book.publisher} publisherUrl={book.publisherUrl} markdownGuide={markdownGuide} repo={book.repo} rcooni={book.rcooni} />
+    <ScrollTop />
   </body>
 </html>

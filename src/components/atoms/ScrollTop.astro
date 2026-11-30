@@ -1,0 +1,18 @@
+---
+// Atom: floating "back to top" link, revealed once the hero has scrolled out of view.
+---
+<a href="#top" data-scroll-top inert aria-label="Back to top"
+  class="fixed bottom-5 right-5 z-30 grid size-12 place-items-center rounded-full border border-line bg-panel/90 text-lg font-bold text-snow shadow-lg shadow-black/40 backdrop-blur transition duration-300 hover:border-accent hover:text-accent translate-y-3 opacity-0 data-[visible]:translate-y-0 data-[visible]:opacity-100 sm:bottom-8 sm:right-8">
+  <span aria-hidden="true">↑</span>
+</a>
+<script>
+  const button = document.querySelector<HTMLAnchorElement>('[data-scroll-top]');
+  const hero = document.getElementById('top');
+  if (button && hero) {
+    new IntersectionObserver(([entry]) => {
+      const show = !entry.isIntersecting;
+      button.toggleAttribute('data-visible', show);
+      button.inert = !show;
+    }).observe(hero);
+  }
+</script>

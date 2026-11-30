@@ -1,0 +1,26 @@
+---
+// Molecule: one reader resource — icon, title, short description, visible URL and link.
+import Surface from '../atoms/Surface.astro';
+import Stack from '../atoms/Stack.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import Eyebrow from '../atoms/Eyebrow.astro';
+import Icon from '../atoms/Icon.astro';
+import ButtonLink from '../atoms/ButtonLink.astro';
+import type { Resource } from '../../data/book';
+
+interface Props { resource: Resource; featured?: boolean }
+const { resource, featured = false } = Astro.props;
+---
+<Surface tone={featured ? 'accent' : 'panel'}>
+  <Stack gap="md" class="h-full">
+    <Stack direction="row" gap="sm">
+      <span class="grid size-11 place-items-center rounded-lg border border-line bg-terminal text-accent"><Icon name={resource.icon} size="md" /></span>
+      <Eyebrow tone="muted">{resource.eyebrow}</Eyebrow>
+    </Stack>
+    <Heading level={3} size="lg">{resource.title}</Heading>
+    <Text tone="muted" class="grow">{resource.text}</Text>
+    <code class="block truncate font-mono text-xs text-snow/80" title={resource.href}>{resource.display}</code>
+    <ButtonLink href={resource.href} variant={featured ? 'primary' : 'outline'} external>{resource.cta}</ButtonLink>
+  </Stack>
+</Surface>

@@ -1,0 +1,27 @@
+---
+// Organism: reader resources — companion repository, Markdown guide and rcooni.
+import Band from '../atoms/Band.astro';
+import Container from '../atoms/Container.astro';
+import Stack from '../atoms/Stack.astro';
+import Grid from '../atoms/Grid.astro';
+import Mark from '../atoms/Mark.astro';
+import SectionIntro from '../molecules/SectionIntro.astro';
+import ResourceCard from '../molecules/ResourceCard.astro';
+import type { Resource } from '../../data/book';
+
+interface Props { items: Resource[] }
+const { items } = Astro.props;
+---
+<Band id="resources" tone="panel" label="resources-title">
+  <Container>
+    <Stack gap="lg">
+      <SectionIntro id="resources-title" eyebrow="For readers">
+        <Fragment slot="title">Got the book? <Mark>Start here.</Mark></Fragment>
+        The example code, the Markdown reference and the Chapter 14 issue tracker. Free, and all in one place.
+      </SectionIntro>
+      <Grid cols={3}>
+        {items.map((item, i) => <ResourceCard resource={item} featured={i === 0} />)}
+      </Grid>
+    </Stack>
+  </Container>
+</Band>
