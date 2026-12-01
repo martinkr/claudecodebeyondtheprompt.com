@@ -170,7 +170,7 @@ export const publisherInfo = {
     ],
   },
   details: [
-    { term: 'ISBN (print)', text: '978-1-83664-317-3' },
+    { term: 'ISBN (print)', text: '978-1-80778-229-0' },
     { term: 'Formats', text: 'Print and eBook' },
   ],
   freePdf: 'https://packtpub.com/unlock/9781807782290',
