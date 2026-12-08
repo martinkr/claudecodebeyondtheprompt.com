@@ -10,9 +10,10 @@ import Eyebrow from '../atoms/Eyebrow.astro';
 import Heading from '../atoms/Heading.astro';
 import Text from '../atoms/Text.astro';
 import Link from '../atoms/Link.astro';
+import Blockquote from '../atoms/Blockquote.astro';
 
-interface Props { photo: ImageMetadata; name: string; bio: string[] }
-const { photo, name, bio } = Astro.props;
+interface Props { photo: ImageMetadata; name: string; bio: string[]; quote?: string[] }
+const { photo, name, bio, quote } = Astro.props;
 ---
 <Band id="author" label="author-title">
   <Container size="md">
@@ -23,6 +24,14 @@ const { photo, name, bio } = Astro.props;
           <Eyebrow>About the author</Eyebrow>
           <Heading level={2} size="lg" id="author-title">{name}</Heading>
           {bio.map((p) => <Text tone="muted">{p}</Text>)}
+          {quote && (
+            <Blockquote>
+              <Stack gap="sm">
+                {quote.map((p) => <Text>{p}</Text>)}
+                <Text tone="muted" size="sm">— {name}</Text>
+              </Stack>
+            </Blockquote>
+          )}
           <Text size="sm">More at <Link href="https://mkrause.info">mkrause.info</Link></Text>
         </Stack>
       </Stack>

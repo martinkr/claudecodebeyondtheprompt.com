@@ -151,6 +151,12 @@ export const authorBio = [
   'Trained at Oxford Saïd Business School and LSE-certified in AI ethics, he applies AI and modern architectures to real-world business challenges. He writes regularly for Germany’s largest IT magazine, is the author of The Complete Developer, and builds AI-driven products that bridge cutting-edge technology with practical impact.',
 ];
 
+export const authorQuote = [
+  'I didn’t want to write another book on how to prompt. AI moves quickly, and today’s prompt tricks are yesterday’s news. Instead, I want readers to apply the concepts no matter what new trends emerge.',
+  'My goal is for readers to understand the key concepts, how to apply them, and how to build something lasting for their everyday work. Throughout the book, we move beyond individual prompts to reusable skills, workflows, and supervised agents, using a single practical project as the baseline.',
+  'By the end, readers will have the knowledge, confidence, and engineering mindset to design their own reliable AI-powered workflows: not just with Claude Code, but with whatever tools come next.',
+];
+
 // Publisher section. Series, ISBN and the free-PDF offer are taken from the final print cover.
 export const publisherInfo = {
   bio: [
